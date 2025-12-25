@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LOCAL STROGE LOGIN</title>
+</head>
+<style>
+    #root {
+        background: linear-gradient( #ffff 0%, #b59e38 70%, #030300);
+        color: white;
+        font-size: 2em;
+        text-align: center;
+        height: 100vh;
+    }
+
+    nav input {
+        background-color: #b59e38;
+        font-size: 18px;
+        font-family: Roboto;
+        font-weight: 700;
+        color: white;
+    }
+
+    .form-btn {
+        font-style: italic;
+    }
+</style>
+<body>
+    <!-- INI CONTENT KITA -->
+     <div id="root">
+        <nav class="flex flex-content justify-center align-center gap-4">
+        <input type="text" placeholder="Username" id="usernameInput"/>
+        <input type="text" placeholder="Firstname" id="firstnameInput"/>
+        <input type="text" placeholder="Lastname" id="lastnameInput"/>
+        <input type="text" placeholder="Nickname" id="nicknameInput"/>
+        <input type="text" placeholder="Address" id="addressInput"/>
+        <input type="password" placeholder="password" id="passwordInput"/>
+        </nav>
+        <form action="/email/index.html" method="get">
+            <button class="from-btn" type="submit" onclick="onLogin()" id="loginButton">DAFTAR</button>
+        </form>
+        <button type="submit" onclick="onLogout()" id="logoutButton">LOGOUT</button>
+        <br/>
+        <h1 id="admin">LOGIN SEBAGAI ADMIN</h1>
+        <h1 id="basic">LOGIN SEBAGAI USER BIASA</h1>
+     </div>
+
+     <script type="application/javascript">
+        // const myName = "Abuy Ajeng"
+        // const myHobby = "Teater"
+
+        // let root = document.getElementById("root")
+        // console.log('root: ', root)
+        // root.textContent = myName + ' ' + myHobby
+        // root.style.backgroundColor = "yellowgreen"
+        // root.style.color = "white"
+        // root.style.fontSize = "white"
+        // root.style.textAlign = "center"
+        // root.style.height = "100vh"
+
+        let usernameInput = document.getElementById("usernameInput")
+        let firstnameInput = document.getElementById("firstnameInput")
+        let lastnameInput = document.getElementById("lastnameInput")
+        let nicknameInput = document.getElementById("nicknameInput")
+        let addressInput = document.getElementById("addressInput")
+        let passwordInput = document.getElementById("passwordInput")
+
+        let loginButton = document.getElementById("loginButton")
+        let logoutButton = document.getElementById("logoutButton")
+        let admin = document.getElementById("admin")
+        let basic = document.getElementById("basic")
+
+        admin.style.display = "none"
+        basic.style.display = "none"
+        logoutButton.style.display = "none"
+
+        function onLogin() {
+            // console.log('Tombol login diklik')
+            // console.log(usernameInput.value)
+            // console.log(passwordInput.value)
+            localStorage.setItem("username", usernameInput.value)
+            logoutButton.style.display = "block"
+
+            if (usernameInput.value == "sumber admin" && 
+                passwordInput.value == "admin123" && 
+                firstnameInput.value == "sumber" &&
+                lastnameInput.value == "admin" &&
+                nicknameInput.value == "min" &&
+                addressInput.value == "kp.sagala geunah bogor") {
+                // alert('login sebagai admin')
+                usernameInput.style.display = "none"
+                passwordInput.style.display = "none"
+                firsnamaInput.style.display = "none"
+                lastnameInput.style.display = "none"
+                nicknameInput.style.display = "none"
+                addressInput.style.display = "none"
+                loginButton.style.display = "none"
+                localStorage.setItem("role", "admin")
+                basic.style.display = "none"
+                admin.style.display = "block"
+            }else {
+                // alert('login sebagai User biasa')
+                usernameInput.style.display = "none"
+                passwordInput.style.display = "none"
+                firstnameInput.style.display = "none"
+                lastnameInput.style.display = "none"
+                nicknameInput.style.display = "none"
+                addressInput.style.display = "none"
+                loginButton.style.display = "none"
+                localStorage.setItem("role", "basic")
+                admin.style.display = "none"
+                basic.style.display = "block"
+            }
+        }
+
+        if(localStorage.getItem('username')) {
+            usernameInput.style.display = "none"
+            passwordInput.style.display = "none"
+            firstnameInput.style.display = "none"
+            lastnameInput.style.display = "none"
+            nicknameInput.style.display = "none"
+            addressInput.style.display = "none"
+            loginButton.style.display = "none"
+            logoutButton.style.display = "block"
+            if(localStorage.getItem('role') == "admin") {
+                admin.style.display = "block"
+                basic.style.display = "none"
+            }else {
+                basic.style.display = "none"
+                admin.style.display = "block"
+            }
+        }
+
+        // function onLogout() {
+        //     localStorage.clear()
+        //     location.reload()
+        // }
+     </script>
+</body>
+</html>

@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <link
+      href="https://cdn.jsdelivr.net/npm/flowbite@4.0.1/dist/flowbite.min.css"
+      rel="stylesheet"
+    />
+
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/purecss@3.0.0/build/pure-min.css"
+      integrity="sha384-X38yfunGUhNzHpBaEBsWLO+A0HDYOQi8ufWDkZ0k9e0eXz/tH3II7uKZ9msv++Ls"
+      crossorigin="anonymous"
+    />
+
+    <title>STOP KONTAK</title>
+  </head>
+  <style>
+    body {
+      display: flex;
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 15px;
+      font-weight: 800;
+      background-color: rgb(26, 16, 209);
+      margin: 0%;
+      padding: 0%;
+      color: yellow;
+      justify-content: center;
+      align-items: center;
+      width: auto;
+      height: auto;
+    }
+
+    .container {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin-top: 150px;
+    }
+
+  </style>
+  <body>
+    <!-- <h1> RUANGAN KELUARGA </h1> -->
+    <div class="container gap-4 min-h-screen w-full"
+    >
+      <!-- LAMPU 1 -->
+      <div class="flex flex-col gap-2 items-center">
+        <img id="lampu1" src="gambar/lampuoff.gif" alt="gambar1" />
+        <label class="inline-flex items-center cursor-pointer">
+          <input
+            type="checkbox"
+            aria-label="saklar1"
+            id="default-toggle1"
+            class="sr-only peer"
+            onchange="saklar()"
+          />
+          <div
+            class="relative w-9 h-5 bg-neutral-quaternary peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-brand-soft dark:peer-focus:ring-brand-soft rounded-full peer peer-checked:after:translate-x-full rtl:peer-checked:after:-translate-x-full peer-checked:after:border-buffer after:content-[''] after:absolute after:top-[2px] after:start-[2px] after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-brand">
+          </div>
+          </span>
+        </label>
+        <button
+          type="submit"
+          onclick="saklar('on', 1)"
+          class="bg-yellow-300 p-2 text-white"
+        >
+          Menyala
+        </button>
+        <button
+          type="submit"
+          onclick="saklar('off', 1)"
+          class="bg-yellow-300 p-2 text-white"
+        >
+          Mati
+        </button>
+      </div>
+
+      <!-- LAMPU 2 -->
+      <div class="flex flex-col gap-2 items-center">
+        <img id="lampu2" src="gambar/lampuoff.gif" alt="gambar2" />
+
+        <label class="inline-flex items-center cursor-pointer">
+          <input
+            type="checkbox"
+            aria-label="saklar2"
+            value=""
+            id="default-toggle2"
+            class="sr-only peer"
+            onchange="saklar()"
+          />
+          <div
+            class="relative w-9 h-5 bg-neutral-quaternary peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-brand-soft dark:peer-focus:ring-brand-soft rounded-full peer peer-checked:after:translate-x-full rtl:peer-checked:after:-translate-x-full peer-checked:after:border-buffer after:content-[''] after:absolute after:top-[2px] after:start-[2px] after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-brand">
+          </div>
+        </label>
+
+        <button
+          type="submit"
+          onclick="saklar('on', 2)"
+          class="bg-yellow-300 p-2 text-white"
+        >
+          Menyala
+        </button>
+        <button
+          type="submit"
+          onclick="saklar('off', 2)"
+          class="bg-yellow-300 p-2 text-white"
+        >
+          Mati
+        </button>
+      </div>
+
+      <!-- LAMPU 3 -->
+      <div class="flex flex-col gap-2 items-center">
+        <img id="lampu3" src="gambar/lampuoff.gif" alt="gambar3" />
+        <label class="inline-flex items-center cursor-pointer">
+          <input
+            type="checkbox"
+            aria-label="saklar3"
+            value=""
+            id="default-toggle3"
+            class="sr-only peer"
+            onchange="saklar()"
+          />
+          <div
+            class="relative w-9 h-5 bg-neutral-quaternary peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-brand-soft dark:peer-focus:ring-brand-soft rounded-full peer peer-checked:after:translate-x-full rtl:peer-checked:after:-translate-x-full peer-checked:after:border-buffer after:content-[''] after:absolute after:top-[2px] after:start-[2px] after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-brand">
+          </div>
+        </label>
+        <button
+          type="submit"
+          onclick="saklar('on', 3)"
+          class="bg-yellow-300 p-2 text-white"
+        >
+          Menyala
+        </button>
+        <button
+          type="submit"
+          onclick="saklar('off', 3)"
+          class="bg-yellow-300 p-2 text-white"
+        >
+          Mati
+        </button>
+      </div>
+    </div>
+
+    <!-- INI script JS KITA -->
+    <script src="https://cdn.jsdelivr.net/npm/flowbite@4.0.1/dist/flowbite.min.js"></script>
+    
+    <script src="saklar.js" href="text/javascript">
+
+    </script>
+
+  </body>
+</html>

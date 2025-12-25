@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link href="style.css" rel="stylesheet"/>
+    <title>Fixed Bottom & Dark Mode</title>
+</head>
+<body>
+    <div class="container">
+        <nav>
+            <a onclick="reRender()" id="home" href="/">HOME</a>
+            <a onclick="darkMode()" id="mode">MODE</a>
+        </nav>
+        <h1>ABUY & AJENG</h1>
+        <p class="info" id="info"></p>
+    </div>
+
+    <!-- initializing function script -->
+    <script>
+        let body = document.body
+        let info = document.getElementById("info")
+        let mode = document.getElementById("mode")
+        let home = document.getElementById("home")
+
+        const darkLimit = 5
+        let darkCounter = 0
+        let darkRemainingLeft;
+        function darkMode() {
+            if(darkRemainingLeft == 1) {
+                // console.log('Jatah Dark Mode Anda Habis')
+                // info.textContent = "JATAH DARK MODE ANDA SUDAH HABIS 🤷"
+                mode.style.display = "none"
+                home.textContent = "RESTART"
+                return
+                // location.reload()
+            }
+
+            darkCounter += 1
+            darkRemainingLeft = darkLimit - darkCounter
+
+            // console.log('dark mode di klik sebanyak: ', darkCounter)
+            // console.log('Kesempatan Anda: ', darkRemainingLeft)
+
+            // render ke info elemen
+            // info.textContent = `Darkmode dipakai ${darkCounter}x, Tersisa ${darkRemainingLeft}`
+
+            body.classList.toggle("dark")
+        }
+
+        function reRender() {
+            location.reload()
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LOCAL STROGE LOGIN</title>
+</head>
+<style>
+
+    *,
+    html {
+        padding: 0;
+        margin: 0;
+    }
+
+    #root {
+        background-color: #dac800;
+        color: white;
+        font-size: 2em;
+        text-align: center;
+        height: 100vh;
+    }
+
+    .div-input {
+       background-color: rgb(4, 2, 120);
+       color: white;
+       position: absolute;
+       top: 30px;
+       margin-top: 200px;
+       left: 250px;
+       margin-left: 250px;
+       font-size: 20px;
+    }
+
+    .div-btn {
+       background-color: rgb(4, 2, 120);
+       color: white;
+       position: absolute;
+       bottom: 50px;
+       margin-bottom: 250px;
+       left: 200px;
+       margin-left: 400px;
+       font-size: 15px;
+    }
+</style>
+<body>
+    <!-- INI CONTENT KITA -->
+     <div id="root">
+        <input class="div-input" type="text" placeholder="Email" id="emailInput"/>
+        <form action="/password/index.html" method="get">
+            <button class="div-btn" type="submit" onclick="onLogin()" id="loginButton" href="/password/index.html">Lanjut</button>
+        </form>
+        <br/>
+        <h1 id="admin">LOGIN SEBAGAI ADMIN</h1>
+        <h1 id="basic">LOGIN SEBAGAI USER BIASA</h1>
+     </div>
+
+     <script type="application/javascript">
+        // const myName = "Abuy Ajeng"
+        // const myHobby = "Teater"
+
+        // let root = document.getElementById("root")
+        // console.log('root: ', root)
+        // root.textContent = myName + ' ' + myHobby
+        // root.style.backgroundColor = "yellowgreen"
+        // root.style.color = "white"
+        // root.style.fontSize = "white"
+        // root.style.textAlign = "center"
+        // root.style.height = "100vh"
+
+        let emailInput = document.getElementById("emailInput")
+        let loginButton = document.getElementById("loginButton")
+        let admin = document.getElementById("admin")
+        let basic = document.getElementById("basic")
+
+        admin.style.display = "none"
+        basic.style.display = "none"
+
+        function onLogin() {
+            // console.log('Tombol login diklik')
+            // console.log(usernameInput.value)
+            // console.log(passwordInput.value)
+            localStorage.setItem("email", emailInput.value)
+
+            if (emailInput.value == "aban@gmail.com") {
+                // alert('login sebagai admin')
+                localStorage.setItem("role", "admin")
+                basic.style.display = "none"
+                admin.style.display = "block"
+            }else {
+                // alert('login sebagai User biasa')
+                localStorage.setItem("role", "basic")
+                admin.style.display = "none"
+                basic.style.display = "block"
+            }
+        }
+
+        if(localStorage.getItem('email')) {
+            if(localStorage.getItem('role') == "admin") {
+                admin.style.display = "block"
+                basic.style.display = "none"
+            }else {
+                basic.style.display = "none"
+                admin.style.display = "block"
+            }
+        }
+
+        function onLogout() {
+            localStorage.clear()
+            location.reload()
+        }
+     </script>
+</body>
+</html>

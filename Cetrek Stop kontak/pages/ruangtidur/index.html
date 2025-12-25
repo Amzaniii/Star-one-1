@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <link
+      href="https://cdn.jsdelivr.net/npm/flowbite@4.0.1/dist/flowbite.min.css"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="style.css" />
+
+    <title>RUANGAN TIDUR</title>
+  </head>
+  <style>
+
+  </style>
+  <body>
+      <div class="flex justify-center items-center min-h-screen w-full gap-4">
+      <b class="ruang-tidur" id="ruangTidur" class="flex flex-col gap-2 items-center"
+      >🪄 STOP KONTAK RUANGAN TIDUR 🪄</b
+      >
+
+    <div class="container-kiri">
+      <div class="flex flex-col gap-2 items-center">
+        <img id="kamar1" src="neon/lampuoff.JPG" alt="neon" />
+        <label class="inline-flex items-center cursor-pointer">
+          <input
+            type="checkbox"
+            aria-label="saklarrd"
+            value=""
+            id="neon1"
+            onchange="saklarrd()"
+            class="sr-only peer"
+          />
+          <div
+            class="relative w-9 h-5 bg-neutral-quaternary peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-brand-soft dark:peer-focus:ring-brand-soft rounded-full peer peer-checked:after:translate-x-full rtl:peer-checked:after:-translate-x-full peer-checked:after:border-buffer after:content-[''] after:absolute after:top-[2px] after:start-[2px] after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-brand">
+          </div>
+        </label>
+      </div>
+    </div>
+
+    <div class="container-kanan">
+      <div class="flex flex-col gap-2 items-center">
+        <img id="kamar2" src="neon/lampuoff.JPG" alt="neon" />
+        <label class="inline-flex items-center cursor-pointer">
+          <input
+            type="checkbox"
+            aria-label="saklarrd"
+            value=""
+            id="neon2"
+            onchange="saklarrd()"
+            class="sr-only peer"
+          />
+          <div
+            class="relative w-9 h-5 bg-neutral-quaternary peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-brand-soft dark:peer-focus:ring-brand-soft rounded-full peer peer-checked:after:translate-x-full rtl:peer-checked:after:-translate-x-full peer-checked:after:border-buffer after:content-[''] after:absolute after:top-[2px] after:start-[2px] after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-brand">
+          </div>
+        </label>
+      </div>
+    </div>
+
+    </div>
+
+    <!-- INI script JS KITA -->
+    <script src="https://cdn.jsdelivr.net/npm/flowbite@4.0.1/dist/flowbite.min.js"></script>
+
+    <script src="saklarrd.js" href="application/javascript">
+
+    function saklarrd(long) {
+        // console.log(action);
+        let toggle1 = document.getElementById("neon1")
+        let toggle2 = document.getElementById("neon2")
+
+        let kamar1 = document.getElementById("kamar1");
+        let kamar2 = document.getElementById("kamar2");
+
+        // console.log('testing', toggle1);
+
+        // console.log('Testing Testing')
+        // console.log(ruangan.src)
+        // ruangan.src = 'LED/lampuof.png'
+
+        // toggle.checked ? alert('Nyala') : alert('Mati')
+
+        if (toggle1.checked) {
+        kamar1.src = "neon/lampuon.JPG"
+        } else {
+        kamar1.src = "neon/lampuoff.JPG"
+        }
+        if (toggle2.checked) {
+        kamar2.src = "neon/lampuon.JPG"
+        } else {
+        kamar2.src = "neon/lampuoff.JPG"
+
+            return;
+        }
+    }
+    
+
+    </script>
+  </body>
+</html>

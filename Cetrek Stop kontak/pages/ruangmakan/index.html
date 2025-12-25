@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <link
+      href="https://cdn.jsdelivr.net/npm/flowbite@4.0.1/dist/flowbite.min.css"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="style.css" />
+
+    <title>RUANGAN MAKAN</title>
+  </head>
+  <style>
+
+  </style>
+  <body>
+    <div class="flex justify-center items-center min-h-screen w-full">
+      <b class="ruang-makan" id="ruangMakan" class="flex flex-col gap-2 items-center"
+        ></b
+      >
+    </div>
+
+    <div>
+      <div class="flex flex-col gap-2 items-center">
+        <img id="ruangan" src="LED/lampuof.png" alt="elidi" />
+        <label class="inline-flex items-center cursor-pointer">
+          <input
+            type="checkbox"
+            aria-label="saklarrm"
+            value=""
+            id="elidi"
+            onchange="saklarrm()"
+            class="sr-only peer"
+          />
+          <div id="klik" onclick="darkMode()" 
+            class="relative w-9 h-5 bg-neutral-quaternary peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-brand-soft dark:peer-focus:ring-brand-soft rounded-full peer peer-checked:after:translate-x-full rtl:peer-checked:after:-translate-x-full peer-checked:after:border-buffer after:content-[''] after:absolute after:top-[2px] after:start-[2px] after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-brand">
+          </div>
+        </label>
+      </div>
+    </div>
+
+    <!-- INI script JS KITA -->
+    <script src="https://cdn.jsdelivr.net/npm/flowbite@4.0.1/dist/flowbite.min.js"></script>
+
+    <script src="saklarrm.js" href="application/javascript">
+
+    const darkLimit = 8
+    let darkCounter = 0
+    let darkRemainingLeft;
+
+    function saklarrm(long) {
+        // console.log(action);
+        let toggle = document.getElementById("elidi")
+
+        let ruangan = document.getElementById("ruangan");
+
+        let body = document.body
+        let ruangMakan = document.getElementById("ruangMakan")
+        // console.log('testing', toggle1);
+
+        // console.log('Testing Testing')
+        // console.log(ruangan.src)
+        // ruangan.src = 'LED/lampuof.png'
+
+        // toggle.checked ? alert('Nyala') : alert('Mati')
+
+        if (toggle.checked) {
+        ruangan.src = "LED/lampuonn.png"
+        ruangMakan.textContent = "🧱 STOP KONTAK RUANGAN MAKAN 🧱"
+        ruangMakan.style.display = "none"
+        ruangMakan.style.display = "block"
+        } else {
+        ruangan.src = "LED/lampuof.png"
+        ruangMakan.textContent = "🧱 STOP KONTAK RUANGAN MAKAN 🧱"
+        ruangMakan.style.display = "block"
+        ruangMakan.style.display = "none"
+
+        return;
+        }
+
+        // darkCounter += 1
+        // darkRemainingLeft = darkLimit - darkCounter
+
+        // ruangMakan.textContent = `UDAH MAKANNYA SELESAI! LAMPU MATI YAA ${darkRemainingLeft}😉`
+        
+    }
+
+    </script>
+  </body>
+</html>

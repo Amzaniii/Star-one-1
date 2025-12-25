@@ -1,0 +1,21 @@
+{
+  "name": "backendnodejs",
+  "version": "1.0.0",
+  "description": "backend node js setup",
+  "keywords": [
+    "full",
+    "javascript"
+  ],
+  "license": "ISC",
+  "author": "amzannn",
+  "type": "commonjs",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "nyala": "nodemon index.js"
+  },
+  "dependencies": {
+    "convert-to-rupiah": "^1.0.1",
+    "nodemon": "^3.1.11"
+  }
+}

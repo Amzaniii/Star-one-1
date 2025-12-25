@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LOCAL STROGE REGIS</title>
+</head>
+<style>
+    *,
+    html {
+        padding: 0;
+        margin: 0;
+    }
+
+    #root {
+        background: linear-gradient( #f5f4ef 0%, #c7ad29 50%, #151514);
+        color: white;
+        font-size: 2em;
+        text-align: center;
+        height: 100vh;
+    }
+
+    .btn1 {
+        background-color: #c7ad29;
+        color: black;
+        font-size: 12px;
+    }
+
+    .nav-kiri {
+        font-size: 20px;
+        font-family: 'Courier New', Courier, monospace;
+        font-weight: 700;
+        font-style: italic;
+        color:#c7ad29;
+        position: absolute;
+        left: 0;
+        bottom: 0;
+        width: 100px;
+        padding: 15px;
+    }
+
+    .nav-kanan {
+        font-size: 20px;
+        font-family: 'Courier New', Courier, monospace;
+        font-weight: 700;
+        font-style: italic;
+        color:#c7ad29;
+        position: absolute;
+        right: 0;
+        bottom: 0;
+        width: 100px;
+        padding: 15px;
+    }
+</style>
+<body>
+    <!-- INI CONTENT KITA -->
+     <div id="root">
+        <nav>
+            <a class="nav-kiri" onclick="regisLogin()" id="login" href="">BACK</a>
+            <a class="nav-kanan" onclick="risetBack()" id="regis" href="/profile/index.html">REGISTER</a>
+        </nav>
+        <input type="text" placeholder="Daftar dengan email anda" id="emailInput"/>
+        <input type="password" placeholder="password" id="passwordInput"/>
+        <button class="btn1" type="submit" onclick="onLogin()" id="loginButton">REGIS</button>
+        <button type="submit" onclick="onLogout()" id="logoutButton">LOGOUT</button>
+        <br/>
+        <h1 id="admin">LOGIN SEBAGAI ADMIN</h1>
+        <h1 id="basic">LOGIN SEBAGAI USER BIASA</h1>
+     </div>
+
+     <script type="application/javascript">
+        // const myName = "Abuy Ajeng"
+        // const myHobby = "Teater"
+
+        // let root = document.getElementById("root")
+        // console.log('root: ', root)
+        // root.textContent = myName + ' ' + myHobby
+        // root.style.backgroundColor = "yellowgreen"
+        // root.style.color = "white"
+        // root.style.fontSize = "white"
+        // root.style.textAlign = "center"
+        // root.style.height = "100vh"
+
+        let login = document.getElementById("login")
+        let regis = document.getElementById("regis")
+
+        function regisLogin() {
+            
+        }
+
+        let emailInput = document.getElementById("emailInput")
+        let passwordInput = document.getElementById("passwordInput")
+        let loginButton = document.getElementById("loginButton")
+        let logoutButton = document.getElementById("logoutButton")
+        let admin = document.getElementById("admin")
+        let basic = document.getElementById("basic")
+
+        admin.style.display = "none"
+        basic.style.display = "none"
+        logoutButton.style.display = "none"
+
+        function onLogin() {
+            // console.log('Tombol login diklik')
+            // console.log(usernameInput.value)
+            // console.log(passwordInput.value)
+            localStorage.setItem("email", emailInput.value)
+            logoutButton.style.display = "block"
+
+            if (emailInput.value == "aban@gmail.com" && passwordInput.value == "aban123") {
+                // alert('login sebagai admin')
+                emailInput.style.display = "none"
+                passwordInput.style.display = "none"
+                loginButton.style.display = "none"
+                localStorage.setItem("role", "admin")
+                basic.style.display = "none"
+                admin.style.display = "block"
+            }else {
+                // alert('login sebagai User biasa')
+                emailInput.style.display = "none"
+                passwordInput.style.display = "none"
+                loginButton.style.display = "none"
+                localStorage.setItem("role", "basic")
+                admin.style.display = "none"
+                basic.style.display = "block"
+            }
+        }
+
+        if(localStorage.getItem('email')) {
+            emailInput.style.display = "none"
+            passwordInput.style.display = "none"
+            loginButton.style.display = "none"
+            logoutButton.style.display = "block"
+            if(localStorage.getItem('role') == "admin") {
+                admin.style.display = "block"
+                basic.style.display = "none"
+            }else {
+                basic.style.display = "none"
+                admin.style.display = "block"
+            }
+        }
+
+        function onLogout() {
+            localStorage.clear()
+            location.reload()
+        }
+     </script>
+</body>
+</html>
